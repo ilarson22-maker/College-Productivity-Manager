@@ -8,6 +8,11 @@ const pool = new Pool({
     database: String(process.env.DB_NAME),
     user: String(process.env.DB_USER),
     password: String(process.env.DB_PASSWORD),
+
+    // Enable SSL for the production database connection.
+    ssl: process.env.NODE_ENV === "production"
+        ? { rejectUnauthorized: false }
+        : false
 });
 
 // Test the database connection.
