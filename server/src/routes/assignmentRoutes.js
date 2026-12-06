@@ -6,6 +6,8 @@ const router = express.Router();
 
 const assignmentController = require("../controllers/assignmentController");
 
+// Routes connect HTTP requests to the appropriate controller functions.
+
 // Get all assignments.
 router.get("/", assignmentController.getAssignments);
 

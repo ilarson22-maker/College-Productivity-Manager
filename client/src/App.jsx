@@ -32,6 +32,7 @@ function App() {
       try {
         const data = await getAssignments()
 
+        // Convert database date values into the format used by date inputs.
         setAssignments(
           data.map((assignment) => ({
             ...assignment,
@@ -50,12 +51,14 @@ function App() {
     loadAssignments()
   }, [])
 
+  // Calculate dashboard totals using the current assignment list.
   const totalAssignments = assignments.length
   const completedAssignments = assignments.filter(
     (assignment) => assignment.completed
   ).length
   const remainingAssignments = totalAssignments - completedAssignments
 
+  // Format today's date so it can be compared with assignment due dates.
   const now = new Date()
   const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
 
@@ -64,6 +67,7 @@ function App() {
       !assignment.completed && assignment.dueDate >= today
   ).length
 
+  // Create a sorted copy so the original assignment state is not changed.
   const sortedAssignments = [...assignments].sort(
     (a, b) => a.dueDate.localeCompare(b.dueDate)
   )
@@ -126,6 +130,7 @@ function App() {
         !assignment.completed
       )
 
+      // Update only the assignment that was changed.
       setAssignments((previousAssignments) =>
         previousAssignments.map((item) =>
           item.id === id
@@ -206,6 +211,7 @@ function App() {
       return
     }
 
+    // Update the selected project without changing the other projects.
     setProjects(
       projects.map((project) =>
         project.id === projectId
@@ -228,6 +234,7 @@ function App() {
   }
 
   function toggleProjectTask(projectId, taskId) {
+    // Find the correct project and update only the selected task.
     setProjects(
       projects.map((project) =>
         project.id === projectId

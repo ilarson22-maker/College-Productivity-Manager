@@ -7,10 +7,12 @@ const getAssignments = async () => {
 
 // Add a new assignment.
 const addAssignment = async (title, dueDate, priority = "Medium") => {
+    // Prevent assignments from being created without a valid title.
     if (!title || title.trim() === "") {
         throw new Error("Assignment title is required.");
     }
 
+    // Only allow the three priority levels supported by the application.
     const validPriorities = ["Low", "Medium", "High"];
 
     if (!validPriorities.includes(priority)) {
