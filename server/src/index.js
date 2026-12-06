@@ -39,4 +39,10 @@ const startServer = async () => {
     }
 };
 
-startServer();
+// Export app for integration testing.
+module.exports = app;
+
+// Only start the server when this file is run directly.
+if (require.main === module) {
+    startServer();
+}
