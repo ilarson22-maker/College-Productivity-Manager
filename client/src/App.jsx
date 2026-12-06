@@ -12,6 +12,7 @@ function App() {
   const [assignments, setAssignments] = useState([])
   const [title, setTitle] = useState('')
   const [dueDate, setDueDate] = useState('')
+  const [priority, setPriority] = useState('Medium')
 
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -85,7 +86,8 @@ function App() {
     try {
       const newAssignment = await createAssignment(
         title.trim(),
-        dueDate
+        dueDate,
+        priority
       )
 
       setAssignments((previousAssignments) => [
@@ -100,6 +102,7 @@ function App() {
 
       setTitle('')
       setDueDate('')
+      setPriority('Medium')
     } catch (error) {
       setError(error.message)
     }
@@ -341,6 +344,15 @@ function App() {
               onChange={(event) => setDueDate(event.target.value)}
             />
 
+            <select
+              value={priority}
+              onChange={(event) => setPriority(event.target.value)}
+            >
+              <option value="Low">Low Priority</option>
+              <option value="Medium">Medium Priority</option>
+              <option value="High">High Priority</option>
+            </select>
+
             <button type="submit">Add Assignment</button>
           </form>
         </section>
@@ -358,6 +370,7 @@ function App() {
                 <div>
                   <h3>{assignment.title}</h3>
                   <p>Overdue: {assignment.dueDate}</p>
+                  <p>Priority: {assignment.priority || 'Medium'}</p>
                 </div>
 
                 <button onClick={() => toggleComplete(assignment.id)}>
@@ -385,6 +398,7 @@ function App() {
                   <div>
                     <h3>{assignment.title}</h3>
                     <p>Due: {assignment.dueDate}</p>
+                    <p>Priority: {assignment.priority || 'Medium'}</p>
                   </div>
 
                   <button onClick={() => toggleComplete(assignment.id)}>
@@ -495,6 +509,7 @@ function App() {
                     {assignment.title}
                   </h3>
                   <p>Due: {assignment.dueDate}</p>
+                  <p>Priority: {assignment.priority || 'Medium'}</p>
                 </div>
 
                 <button onClick={() => toggleComplete(assignment.id)}>

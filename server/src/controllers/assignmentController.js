@@ -1,7 +1,3 @@
-
-// Assignment Controller
-// Handles HTTP requests and responses for assignments.
-
 const assignmentService = require("../services/assignmentService");
 
 // Get all assignments.
@@ -14,14 +10,15 @@ const getAssignments = async (req, res) => {
     }
 };
 
-// Create a new assignment.
+// Add a new assignment.
 const addAssignment = async (req, res) => {
     try {
-        const { title, dueDate } = req.body;
+        const { title, dueDate, priority } = req.body;
 
         const assignment = await assignmentService.addAssignment(
             title,
-            dueDate
+            dueDate,
+            priority
         );
 
         res.status(201).json(assignment);

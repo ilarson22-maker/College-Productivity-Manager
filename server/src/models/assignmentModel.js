@@ -11,11 +11,18 @@ const createAssignmentTable = async () => {
             title VARCHAR(255) NOT NULL,
             due_date DATE,
             completed BOOLEAN DEFAULT FALSE,
+            priority VARCHAR(10) DEFAULT 'Medium',
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         );
     `;
 
     await pool.query(query);
+
+    // Add priority to existing tables if it does not exist.
+    await pool.query(`
+        ALTER TABLE assignments
+        ADD COLUMN IF NOT EXISTS priority VARCHAR(10) DEFAULT 'Medium'
+    `);
 };
 
 // Get all assignments.
@@ -28,10 +35,11 @@ const getAllAssignments = async () => {
 };
 
 // Add a new assignment.
-const createAssignment = async (title, dueDate) => {
+const createAssignment = async (title, dueDate, priority) => {
     const result = await pool.query(
-        "INSERT INTO assignments (title, due_date) VALUES ($1, $2) RETURNING *",
-        [title, dueDate || null]
+        `INSERT INTO assignments (title, due_date, priority)
+         VALUES ($1, $2, $3) RETURNING *`,
+        [title, dueDate || null, priority || 'Medium']
     );
 
     return result.rows[0];
