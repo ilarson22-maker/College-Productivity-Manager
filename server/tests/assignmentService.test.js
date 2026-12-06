@@ -1,4 +1,3 @@
-
 const assignmentService = require("../src/services/assignmentService");
 
 jest.mock("../src/models/assignmentModel", () => ({
@@ -36,7 +35,8 @@ describe("Assignment Service Tests", () => {
         expect(result).toEqual(assignment);
         expect(assignmentModel.createAssignment).toHaveBeenCalledWith(
             "Programming Homework",
-            "2026-12-01"
+            "2026-12-01",
+            "Medium"
         );
     });
 
@@ -53,7 +53,8 @@ describe("Assignment Service Tests", () => {
 
         expect(assignmentModel.createAssignment).toHaveBeenCalledWith(
             "Math Homework",
-            "2026-12-05"
+            "2026-12-05",
+            "Medium"
         );
     });
 

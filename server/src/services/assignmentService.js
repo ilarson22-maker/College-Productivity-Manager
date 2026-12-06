@@ -1,6 +1,3 @@
-// Assignment Service
-// Handles the business logic for assignment operations.
-
 const assignmentModel = require("../models/assignmentModel");
 
 // Get all assignments.
@@ -8,15 +5,22 @@ const getAssignments = async () => {
     return await assignmentModel.getAllAssignments();
 };
 
-// Create a new assignment.
-const addAssignment = async (title, dueDate) => {
+// Add a new assignment.
+const addAssignment = async (title, dueDate, priority = "Medium") => {
     if (!title || title.trim() === "") {
         throw new Error("Assignment title is required.");
     }
 
+    const validPriorities = ["Low", "Medium", "High"];
+
+    if (!validPriorities.includes(priority)) {
+        throw new Error("Please select a valid priority.");
+    }
+
     return await assignmentModel.createAssignment(
         title.trim(),
-        dueDate
+        dueDate,
+        priority
     );
 };
 

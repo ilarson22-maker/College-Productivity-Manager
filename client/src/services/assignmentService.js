@@ -12,13 +12,13 @@ export async function getAssignments() {
 }
 
 // Add a new assignment.
-export async function createAssignment(title, dueDate) {
+export async function createAssignment(title, dueDate, priority) {
   const response = await fetch(API_URL, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json'
     },
-    body: JSON.stringify({ title, dueDate })
+    body: JSON.stringify({ title, dueDate, priority })
   })
 
   if (!response.ok) {
