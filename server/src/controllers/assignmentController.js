@@ -1,5 +1,7 @@
 const assignmentService = require("../services/assignmentService");
 
+// Controllers handle API requests and send responses using the service layer.
+
 // Get all assignments.
 const getAssignments = async (req, res) => {
     try {

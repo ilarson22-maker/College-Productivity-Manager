@@ -36,6 +36,7 @@ const getAllAssignments = async () => {
 
 // Add a new assignment.
 const createAssignment = async (title, dueDate, priority) => {
+    // Parameterized values help protect against SQL injection.
     const result = await pool.query(
         `INSERT INTO assignments (title, due_date, priority)
          VALUES ($1, $2, $3) RETURNING *`,

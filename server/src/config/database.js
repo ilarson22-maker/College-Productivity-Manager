@@ -1,6 +1,7 @@
 const { Pool } = require("pg");
 require("dotenv").config();
 
+// Create a reusable connection pool for communicating with PostgreSQL.
 const pool = new Pool({
     host: String(process.env.DB_HOST),
     port: Number(process.env.DB_PORT),

@@ -1,4 +1,4 @@
-
+// Backend endpoint used for all assignment requests.
 const API_URL = 'http://localhost:3000/api/assignments'
 
 // Get all assignments from the backend.
