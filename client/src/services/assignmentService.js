@@ -1,5 +1,7 @@
 // Backend endpoint used for all assignment requests.
-const API_URL = 'http://localhost:3000/api/assignments'
+const API_URL = import.meta.env.VITE_API_URL
+
+console.log('Backend API URL:', API_URL)
 
 // Get all assignments from the backend.
 export async function getAssignments() {
