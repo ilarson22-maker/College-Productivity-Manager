@@ -14,6 +14,17 @@ const assignmentModel = require("./models/assignmentModel");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Track database table initialization.
+let tableInitialization;
+
+const ensureAssignmentTable = async () => {
+    if (!tableInitialization) {
+        tableInitialization = assignmentModel.createAssignmentTable();
+    }
+
+    await tableInitialization;
+};
+
 // Middleware
 app.use(cors());
 app.use(express.json());
@@ -23,13 +34,24 @@ app.get("/", (req, res) => {
     res.send("College Productivity Manager API is running!");
 });
 
+// Make sure the assignments table exists before handling API requests.
+app.use("/api/assignments", async (req, res, next) => {
+    try {
+        await ensureAssignmentTable();
+        next();
+    } catch (error) {
+        console.error("Unable to initialize assignments table:", error.message);
+        res.status(500).json({ message: error.message });
+    }
+});
+
 // Assignment routes
 app.use("/api/assignments", assignmentRoutes);
 
-// Start server after setting up the database table.
+// Start server for local development.
 const startServer = async () => {
     try {
-        await assignmentModel.createAssignmentTable();
+        await ensureAssignmentTable();
 
         app.listen(PORT, () => {
             console.log(`Server running on http://localhost:${PORT}`);
@@ -39,7 +61,7 @@ const startServer = async () => {
     }
 };
 
-// Export app for integration testing.
+// Export app for Vercel and integration testing.
 module.exports = app;
 
 // Only start the server when this file is run directly.
